@@ -21,4 +21,30 @@ class Tree {
     }
     return node.combination;
   }
+
+  public static String graphWiz(Node node) {
+    StringBuilder S = new StringBuilder();
+    graphWizReal(node, S);
+    return "digraph G {\n" + S + "}\n";
+  }
+
+  private static String graphWizReal(Node node, StringBuilder S) {
+    if (node instanceof NumberNode) {
+      String id = "n" + String.valueOf(node.startsAt);
+      S.append(id + "[label=\"" + node.content + "\"]\n");
+      node.combination = id;
+      return id;
+    }
+    if (node instanceof OperatorNode) {
+      graphWizReal(((OperatorNode) node).left, S);
+      graphWizReal(((OperatorNode) node).right, S);
+      String id = "n" + String.valueOf(node.startsAt);
+      S.append(id + "[label=\"" + node.content + "\"]\n");
+      S.append(id + " -> " + ((OperatorNode) node).right.combination + "\n");
+      S.append(id + " -> " + ((OperatorNode) node).left.combination + "\n");
+      node.combination = id;
+      return id;
+    }
+    return "true";
+  }
 }

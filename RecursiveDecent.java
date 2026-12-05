@@ -94,14 +94,13 @@ class RecursiveDecent {
     } else if (peek().type == TokenType.LPAR) {
       consume();
       Node e = expr();
-      if (peek().type == TokenType.RPAR) { // else should error
+      if (peek().type == TokenType.RPAR) {
         consume();
       } else {
         throw new UnexpedtedToken(unexpectedTokenMessage());
       }
       return e;
     }
-    // return new Node("", -1); // this should not be reached
     throw new UnexpedtedToken(unexpectedTokenMessage());
   }
 }
