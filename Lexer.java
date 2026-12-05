@@ -14,8 +14,8 @@ class Lexer {
     for (int i = 0; i < input.length(); ++i) {
       char c = input.charAt(i);
 
-      if (c == ' ')
-        continue;
+      // if (c == ' ')
+      // continue;
 
       if (isNumeric(c) && appendingToNumber == false) {
         appendingToNumber = true;

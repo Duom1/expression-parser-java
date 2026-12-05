@@ -1,20 +1,5 @@
-import java.util.ArrayList;
 
 class Main {
-    public static String p1(Node n) {
-        if (n instanceof NumberNode) {
-            n.combination = n.content;
-            return n.combination;
-        }
-        if (n instanceof OperatorNode) {
-            p1(((OperatorNode) n).left);
-            p1(((OperatorNode) n).right);
-            n.combination = ((OperatorNode) n).left.combination + " " +
-                    ((OperatorNode) n).right.combination + " " + n.content;
-            return n.combination;
-        }
-        return n.combination;
-    }
 
     public static void main(String[] args) {
         // OperatorNode root = new OperatorNode("+", 0);
@@ -28,10 +13,13 @@ class Main {
         // b.right = d;
         // System.out.println(p1(root));
 
-        String A = "1337* ( 476 -6) / 478";
-        ArrayList<Token> B = Lexer.lex(A);
-        for (Token t : B) {
-            System.out.println(t);
+        String S = "1337* ( 476 -6) / 478";
+        RecursiveDecent R = new RecursiveDecent(Lexer.lex(S), S);
+        try {
+            R.parse();
+        } catch (UnexpedtedToken e) {
+            System.err.println(e);
         }
+        System.out.println(Tree.RPN(R.tree.root));
     }
 }

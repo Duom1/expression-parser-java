@@ -10,4 +10,8 @@ class Node {
     this.content = content;
     this.startsAt = startsAt;
   }
+
+  public String toString() {
+    return new String(this.content + " " + String.valueOf(this.startsAt));
+  }
 }
