@@ -6,44 +6,43 @@ class Lexer {
   }
 
   public static ArrayList<Token> lex(String input) {
-    ArrayList<Token> ans = new ArrayList<Token>();
+    ArrayList<Token> tokens = new ArrayList<Token>();
     boolean appendingToNumber = false;
     int numberStartAt = -1;
     String number = "";
 
     for (int i = 0; i < input.length(); ++i) {
-      char c = input.charAt(i);
+      char currentChar = input.charAt(i);
 
-      // if (c == ' ')
-      // continue;
-
-      if (isNumeric(c) && appendingToNumber == false) {
+      if (isNumeric(currentChar) && appendingToNumber == false) {
         appendingToNumber = true;
-        number += String.valueOf(c);
+        number += String.valueOf(currentChar);
         numberStartAt = i;
         continue;
-      } else if (isNumeric(c) && appendingToNumber == true) {
-        number += String.valueOf(c);
+      } else if (isNumeric(currentChar) && appendingToNumber == true) {
+        number += String.valueOf(currentChar);
         continue;
-      } else if (!isNumeric(c) && appendingToNumber == true) {
-        ans.add(new Token(number, numberStartAt, TokenType.NUMBER));
+      } else if (!isNumeric(currentChar) && appendingToNumber == true) {
+        tokens.add(new Token(number, numberStartAt, TokenType.NUMBER));
         appendingToNumber = false;
         number = "";
         numberStartAt = -1;
       }
 
-      if (c == '+' || c == '-' || c == '*' || c == '/') {
-        ans.add(new Token(String.valueOf(c), i, TokenType.OPERATOR));
-      } else if (c == '(') {
-        ans.add(new Token(String.valueOf(c), i, TokenType.LPAR));
-      } else if (c == ')') {
-        ans.add(new Token(String.valueOf(c), i, TokenType.RPAR));
+      if (currentChar == '+' || currentChar == '-' || currentChar == '*' ||
+          currentChar == '/') {
+        tokens.add(
+            new Token(String.valueOf(currentChar), i, TokenType.OPERATOR));
+      } else if (currentChar == '(') {
+        tokens.add(new Token(String.valueOf(currentChar), i, TokenType.LPAR));
+      } else if (currentChar == ')') {
+        tokens.add(new Token(String.valueOf(currentChar), i, TokenType.RPAR));
       }
     }
 
     if (appendingToNumber == true)
-      ans.add(new Token(number, numberStartAt, TokenType.NUMBER));
+      tokens.add(new Token(number, numberStartAt, TokenType.NUMBER));
 
-    return ans;
+    return tokens;
   }
 }

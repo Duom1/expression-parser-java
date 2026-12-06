@@ -39,25 +39,25 @@ class Tree {
   }
 
   public static String graphWiz(Node node) {
-    StringBuilder S = new StringBuilder();
-    graphWizReal(node, S);
-    return "digraph G {\n" + S + "}\n";
+    StringBuilder content = new StringBuilder();
+    graphWizReal(node, content);
+    return "digraph G {\n" + content + "}\n";
   }
 
-  private static String graphWizReal(Node node, StringBuilder S) {
+  private static String graphWizReal(Node node, StringBuilder sum) {
     if (node instanceof NumberNode) {
       String id = "n" + String.valueOf(node.startsAt);
-      S.append(id + "[label=\"" + node.content + "\"]\n");
+      sum.append(id + "[label=\"" + node.content + "\"]\n");
       node.combination = id;
       return id;
     }
     if (node instanceof OperatorNode) {
-      graphWizReal(((OperatorNode) node).left, S);
-      graphWizReal(((OperatorNode) node).right, S);
+      graphWizReal(((OperatorNode) node).left, sum);
+      graphWizReal(((OperatorNode) node).right, sum);
       String id = "n" + String.valueOf(node.startsAt);
-      S.append(id + "[label=\"" + node.content + "\"]\n");
-      S.append(id + " -> " + ((OperatorNode) node).left.combination + "\n");
-      S.append(id + " -> " + ((OperatorNode) node).right.combination + "\n");
+      sum.append(id + "[label=\"" + node.content + "\"]\n");
+      sum.append(id + " -> " + ((OperatorNode) node).left.combination + "\n");
+      sum.append(id + " -> " + ((OperatorNode) node).right.combination + "\n");
       node.combination = id;
       return id;
     }
@@ -65,26 +65,26 @@ class Tree {
   }
 
   public static String mermaid(Node node) {
-    StringBuilder S = new StringBuilder();
-    mermaidReal(node, S);
-    return "graph TD\n" + S + "\n";
+    StringBuilder content = new StringBuilder();
+    mermaidReal(node, content);
+    return "graph TD\n" + content + "\n";
   }
 
-  private static String mermaidReal(Node node, StringBuilder S) {
+  private static String mermaidReal(Node node, StringBuilder sum) {
     if (node instanceof NumberNode) {
       String id = "n" + String.valueOf(node.startsAt);
-      S.append("\t" + id + "[\"" + node.content + "\"]\n");
+      sum.append("\t" + id + "[\"" + node.content + "\"]\n");
       node.combination = id;
       return id;
     }
     if (node instanceof OperatorNode) {
-      mermaidReal(((OperatorNode) node).left, S);
-      mermaidReal(((OperatorNode) node).right, S);
+      mermaidReal(((OperatorNode) node).left, sum);
+      mermaidReal(((OperatorNode) node).right, sum);
       String id = "n" + String.valueOf(node.startsAt);
-      S.append("\t" + id + "[\"" + node.content + "\"]\n");
-      S.append("\t" + id + " --> " + ((OperatorNode) node).left.combination +
+      sum.append("\t" + id + "[\"" + node.content + "\"]\n");
+      sum.append("\t" + id + " --> " + ((OperatorNode) node).left.combination +
           "\n");
-      S.append("\t" + id + " --> " + ((OperatorNode) node).right.combination +
+      sum.append("\t" + id + " --> " + ((OperatorNode) node).right.combination +
           "\n");
       node.combination = id;
       return id;

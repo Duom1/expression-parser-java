@@ -9,7 +9,7 @@ for graphwiz and mermaid.
 
 | file | purpose |
 | --- | --- |
-| Lexer.java | Turn asn expression string into a token list |
+| Lexer.java | Turn an expression string into a token list |
 | Main.java | The main program it self |
 | Node.java | A node of the tree |
 | NumberNode.java | Node that represents a number specifically |

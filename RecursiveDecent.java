@@ -15,13 +15,13 @@ class RecursiveDecent {
   public ArrayList<Token> tokens;
   private int current;
   public Tree tree;
-  public String og;
+  public String originalStr;
 
   public RecursiveDecent(ArrayList<Token> tokens, String og) {
     this.tokens = tokens;
     this.current = 0;
     this.tree = null;
-    this.og = og;
+    this.originalStr = og;
   }
 
   private String multiSpace(int n) {
@@ -33,25 +33,25 @@ class RecursiveDecent {
   }
 
   private String unexpectedTokenMessage() {
-    String S = multiSpace(peek().startsAt);
-    return "\nUnexpected token {" + peek() + "}:\n" + S + "|\n" + S + "V\n" +
-        og;
+    String space = multiSpace(peek().startsAt);
+    return "\nUnexpected token {" + peek() + "}:\n" + space + "|\n" + space +
+        "V\n" + originalStr;
   }
 
   private Token peek() {
-    Token t = null;
+    Token token = null;
     try {
-      t = this.tokens.get(this.current);
+      token = this.tokens.get(this.current);
     } catch (IndexOutOfBoundsException e) {
-      t = new Token("", -1, TokenType.END);
+      token = new Token("", -1, TokenType.END);
     }
-    return t;
+    return token;
   }
 
   private Token consume() {
-    Token t = peek();
+    Token token = peek();
     ++this.current;
-    return t;
+    return token;
   }
 
   public boolean parse() throws UnexpedtedToken {
@@ -60,46 +60,46 @@ class RecursiveDecent {
   }
 
   public Node expr() throws UnexpedtedToken {
-    Node t = term();
+    Node term = term();
     while (peek().type == TokenType.OPERATOR && peek().content.equals("+") ||
         peek().content.equals("-")) {
-      Token op = consume();
-      Node t1 = term();
-      OperatorNode nt = new OperatorNode(op.content, op.startsAt);
-      nt.left = t;
-      nt.right = t1;
-      t = nt;
+      Token operator = consume();
+      Node term2 = term();
+      OperatorNode newTerm = new OperatorNode(operator.content, operator.startsAt);
+      newTerm.left = term;
+      newTerm.right = term2;
+      term = newTerm;
     }
-    return t;
+    return term;
   }
 
   public Node term() throws UnexpedtedToken {
-    Node t = factor();
+    Node factor = factor();
     while (peek().type == TokenType.OPERATOR && peek().content.equals("*") ||
         peek().content.equals("/")) {
-      Token op = consume();
-      Node t1 = factor();
-      OperatorNode nt = new OperatorNode(op.content, op.startsAt);
-      nt.left = t;
-      nt.right = t1;
-      t = nt;
+      Token operator = consume();
+      Node factor2 = factor();
+      OperatorNode newFactor = new OperatorNode(operator.content, operator.startsAt);
+      newFactor.left = factor;
+      newFactor.right = factor2;
+      factor = newFactor;
     }
-    return t;
+    return factor;
   }
 
   public Node factor() throws UnexpedtedToken {
     if (peek().type == TokenType.NUMBER) {
-      Token t = consume();
-      return new NumberNode(t.content, t.startsAt);
+      Token token = consume();
+      return new NumberNode(token.content, token.startsAt);
     } else if (peek().type == TokenType.LPAR) {
       consume();
-      Node e = expr();
+      Node expr = expr();
       if (peek().type == TokenType.RPAR) {
         consume();
       } else {
         throw new UnexpedtedToken(unexpectedTokenMessage());
       }
-      return e;
+      return expr;
     }
     throw new UnexpedtedToken(unexpectedTokenMessage());
   }
