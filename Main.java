@@ -51,7 +51,7 @@ class Main {
             try {
                 r.parse();
             } catch (UnexpedtedToken e) {
-                System.out.println(e);
+                System.err.println(e);
                 System.exit(1);
             }
             tree = r.tree;
@@ -59,7 +59,7 @@ class Main {
             try {
                 tree = RPN.toTree(tokens, inputStr);
             } catch (UnexpedtedToken e) {
-                System.out.println(e);
+                System.err.println(e);
                 System.exit(1);
             }
         }
