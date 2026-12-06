@@ -4,7 +4,8 @@
 .project
 bin/
 build/
-*.class
 env.bat
+*.class
 *.dot
 *.svg
+*.mmd
