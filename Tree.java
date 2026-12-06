@@ -22,6 +22,22 @@ class Tree {
     return node.combination;
   }
 
+  public static String expression(Node node) {
+    if (node instanceof NumberNode) {
+      node.combination = node.content;
+      return node.combination;
+    }
+    if (node instanceof OperatorNode) {
+      expression(((OperatorNode) node).left);
+      expression(((OperatorNode) node).right);
+      node.combination = "(" + ((OperatorNode) node).left.combination + " " +
+          node.content + " " +
+          ((OperatorNode) node).right.combination + ")";
+      return node.combination;
+    }
+    return node.combination;
+  }
+
   public static String graphWiz(Node node) {
     StringBuilder S = new StringBuilder();
     graphWizReal(node, S);
