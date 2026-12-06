@@ -5,8 +5,8 @@ class Main {
     public static void printHelp() {
         System.out.println(
                 "expression parser written in java\n"
-                        + "Usage: java Main expr|rpn input  {--rpn} {--expr} {--mermaid} "
-                        + "{--graphwiz}\n"
+                        + "Usage: java Main expr|rpn input {--rpn} {--expr} {--mermaid}"
+                        + " {--graphwiz}\n"
                         + "\texpr|rpn : Choose the format of the input\n"
                         + "\tinput : The actual input expression\n"
                         + "\t--mermaid : Output text for a mermaid graph\n"
@@ -29,6 +29,10 @@ class Main {
             if (i == 0) {
                 if (arg.compareTo("rpn") == 0) {
                     inputIsExpr = false;
+                }
+                if (arg.compareTo("--help") == 0) {
+                    printHelp();
+                    System.exit(0);
                 }
             } else if (i == 1) {
                 inputStr = arg;
