@@ -59,6 +59,11 @@ class RecursiveDecent {
     return true;
   }
 
+  /*
+   * The folowing functions where implemented according to this:
+   * https://grokipedia.com/page/Recursive_descent_parser#pseudocode-example
+   */
+
   public Node expr() throws UnexpedtedToken {
     Node term = term();
     while (peek().type == TokenType.OPERATOR && peek().content.equals("+") ||
